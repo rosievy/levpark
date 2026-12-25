@@ -71,7 +71,6 @@
       transform: translateY(-2px);
     }
 
-    /* 3D Tilt Card Surface */
     .tilt-card {
       transform-style: preserve-3d;
       will-change: transform;
@@ -224,9 +223,6 @@
               <div class="jay-marquee-wrapper relative overflow-hidden rounded-2xl border border-white/10 bg-black/40 p-2">
                 <div id="hero-jay-carousel" class="jay-marquee-track gap-2.5"></div>
               </div>
-              <p class="text-[10px] text-[#9A9AA5] mt-1.5">
-                Upload foto langsung ke folder utama repo GitHub dengan nama <code class="text-[#D4AF7A]">jay-01.jfif</code> s/d <code class="text-[#D4AF7A]">jay-10.jfif</code> (atau <code class="text-[#D4AF7A]">.jpg</code>/<code class="text-[#D4AF7A]">.jpeg</code>/<code class="text-[#D4AF7A]">.png</code>/<code class="text-[#D4AF7A]">.webp</code>), atau klik <strong>+ Upload Foto Lokal</strong>.
-              </p>
             </div>
           </div>
 
@@ -364,7 +360,7 @@
         ENHYPEN — I Want You
       </div>
     </div>
-    <button id="bgm-toggle-btn" onclick="toggleBgmPlayback()" aria-label="Toggle Music" class="w-8 h-8 rounded-xl bg-[#A61C34] hover:bg-[#C2223E] text-white text-xs flex items-center justify-center">❚❚</button>
+    <button id="bgm-toggle-btn" onclick="toggleBgmPlayback()" aria-label="Toggle Music" class="w-8 h-8 rounded-xl bg-[#A61C34] hover:bg-[#C2223E] text-white text-xs flex items-center justify-center">▶</button>
   </div>
 
   <!-- Media Modal -->
@@ -409,18 +405,17 @@
     const YT_I_WANT_YOU_ID = 'dE_Ro8Sac2M';
     const SPOTIFY_I_WANT_YOU = 'https://open.spotify.com/track/2C9poZVeujCvZsZ7RmI0gZ?si=f56837d9282340f4';
 
-    // Nama file sederhana di root repo GitHub (tanpa slash/folder), mendukung s/d 10 foto
     const JAY_PHOTO_ASSETS = [
-      { base: 'jay-01', title: 'JAY // SET 01 — TAILORED NOIR', era: 'REEL 01', igUrl: 'https://www.instagram.com/p/Dgh_aRDn4kt/' },
-      { base: 'jay-02', title: 'JAY // SET 02 — CONCRETE FRAME', era: 'REEL 02', igUrl: 'https://www.instagram.com/p/Dgh_aRDn4kt/' },
-      { base: 'jay-03', title: 'JAY // SET 03 — PRADA TRIANGLE', era: 'REEL 03', igUrl: 'https://www.instagram.com/p/Dgh_aRDn4kt/' },
-      { base: 'jay-04', title: 'JAY // SET 04 — LEATHER & TIE', era: 'REEL 04', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
-      { base: 'jay-05', title: 'JAY // SET 05 — STAGE CASES', era: 'REEL 05', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
-      { base: 'jay-06', title: 'JAY // SET 06 — MIDNIGHT PORTRAIT', era: 'REEL 06', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
-      { base: 'jay-07', title: 'JAY // SET 07 — BACKSTAGE STILL', era: 'REEL 07', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
-      { base: 'jay-08', title: 'JAY // SET 08 — MONOCHROME STUDY', era: 'REEL 08', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
-      { base: 'jay-09', title: 'JAY // SET 09 — VELVET SHADOW', era: 'REEL 09', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
-      { base: 'jay-10', title: 'JAY // SET 10 — FINAL ARCHIVE', era: 'REEL 10', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' }
+      { base: 'jay-02', title: 'JAY // SET 01 — TAILORED NOIR', era: 'REEL 01', igUrl: 'https://www.instagram.com/p/Dgh_aRDn4kt/' },
+      { base: 'jay-03', title: 'JAY // SET 02 — CONCRETE FRAME', era: 'REEL 02', igUrl: 'https://www.instagram.com/p/Dgh_aRDn4kt/' },
+      { base: 'jay-04', title: 'JAY // SET 03 — PRADA TRIANGLE', era: 'REEL 03', igUrl: 'https://www.instagram.com/p/Dgh_aRDn4kt/' },
+      { base: 'jay-05', title: 'JAY // SET 04 — LEATHER & SHIRT', era: 'REEL 04', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
+      { base: 'jay-06', title: 'JAY // SET 05 — STAGE CASES', era: 'REEL 05', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
+      { base: 'jay-07', title: 'JAY // SET 06 — MIDNIGHT PORTRAIT', era: 'REEL 06', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
+      { base: 'jay-08', title: 'JAY // SET 07 — BACKSTAGE STILL', era: 'REEL 07', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
+      { base: 'jay-09', title: 'JAY // SET 08 — MONOCHROME STUDY', era: 'REEL 08', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
+      { base: 'jay-10', title: 'JAY // SET 09 — VELVET SHADOW', era: 'REEL 09', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' },
+      { base: 'jay-01', title: 'JAY // SET 10 — FINAL ARCHIVE', era: 'REEL 10', igUrl: 'https://www.instagram.com/p/DhXbp8gn3Pd/' }
     ];
 
     let uploadedLocalPhotos = [];
@@ -690,6 +685,7 @@
     let bgmPlayer = null;
     let bgmIsPlaying = false;
     let bgmUnlockedAudio = false;
+    let bgmRetryTimer = null;
     let activeYtPlayer = null;
 
     function updateBgmUI(playing) {
@@ -701,21 +697,29 @@
       if (eq) eq.classList.toggle('eq-paused', !playing);
       if (label) {
         label.textContent = playing && !bgmUnlockedAudio
-          ? 'ENHYPEN — I Want You (Tap to unmute)'
+          ? 'ENHYPEN — I Want You (Auto-unmute on tap)'
           : 'ENHYPEN — I Want You';
       }
     }
 
-    function unlockBgmAudioOnInteraction() {
-      if (bgmUnlockedAudio) return;
-      if (!bgmPlayer || typeof bgmPlayer.unMute !== 'function') return;
+    function tryUnmuteAndPlayBgm() {
+      if (!bgmPlayer || typeof bgmPlayer.playVideo !== 'function') return;
       try {
-        bgmPlayer.unMute();
-        bgmPlayer.setVolume(65);
         bgmPlayer.playVideo();
-        bgmUnlockedAudio = true;
+        if (typeof bgmPlayer.unMute === 'function') {
+          bgmPlayer.unMute();
+          bgmPlayer.setVolume(65);
+          if (typeof bgmPlayer.isMuted === 'function' && !bgmPlayer.isMuted()) {
+            bgmUnlockedAudio = true;
+          }
+        }
         updateBgmUI(true);
       } catch (e) {}
+    }
+
+    function unlockBgmAudioOnInteraction() {
+      if (bgmUnlockedAudio) return;
+      tryUnmuteAndPlayBgm();
     }
 
     function initBackgroundMusic() {
@@ -738,17 +742,23 @@
             onReady: (ev) => {
               ev.target.mute();
               ev.target.playVideo();
-              try {
-                ev.target.unMute();
-                ev.target.setVolume(65);
-                bgmUnlockedAudio = true;
-              } catch (e) {
-                ev.target.mute();
-              }
+              updateBgmUI(true);
+              tryUnmuteAndPlayBgm();
+              let attempts = 0;
+              bgmRetryTimer = setInterval(() => {
+                attempts += 1;
+                if (bgmUnlockedAudio || attempts > 8) {
+                  clearInterval(bgmRetryTimer);
+                  return;
+                }
+                tryUnmuteAndPlayBgm();
+              }, 1200);
             },
             onStateChange: (ev) => {
               if (ev.data === window.YT.PlayerState.PLAYING) {
-                if (!bgmPlayer.isMuted()) bgmUnlockedAudio = true;
+                if (typeof bgmPlayer.isMuted === 'function' && !bgmPlayer.isMuted()) {
+                  bgmUnlockedAudio = true;
+                }
                 updateBgmUI(true);
               } else if (ev.data === window.YT.PlayerState.PAUSED || ev.data === window.YT.PlayerState.ENDED) {
                 updateBgmUI(false);
@@ -770,11 +780,8 @@
         bgmPlayer.pauseVideo();
         updateBgmUI(false);
       } else {
-        bgmPlayer.unMute();
-        bgmPlayer.setVolume(65);
-        bgmPlayer.playVideo();
         bgmUnlockedAudio = true;
-        updateBgmUI(true);
+        tryUnmuteAndPlayBgm();
       }
     }
 
@@ -903,6 +910,8 @@
     });
 
     document.addEventListener('pointerdown', unlockBgmAudioOnInteraction, { once: false, passive: true });
+    document.addEventListener('touchstart', unlockBgmAudioOnInteraction, { once: false, passive: true });
+    document.addEventListener('scroll', unlockBgmAudioOnInteraction, { once: false, passive: true });
     document.addEventListener('keydown', (e) => {
       unlockBgmAudioOnInteraction();
       if (e.key === 'Escape') { closeMediaModal(); closeLightbox(); }
