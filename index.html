@@ -71,6 +71,13 @@
       transform: translateY(-2px);
     }
 
+    /* 3D Tilt Card Surface */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.15s ease-out;
+    }
+
     .text-gold-gradient {
       background: linear-gradient(135deg, #F5E2C0 0%, #D4AF7A 45%, #A67C46 100%);
       -webkit-background-clip: text;
@@ -224,28 +231,29 @@
           </div>
 
           <div class="lg:col-span-5">
-            <div class="relative rounded-3xl overflow-hidden border border-[#D4AF7A]/35 bg-[#0E0E12] p-3 shadow-2xl">
-              <div onclick="openMediaModal('youtube', 'dE_Ro8Sac2M', 'I WANT YOU ENHYPEN — Official MV')" class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#141418] cursor-pointer group">
+            <div class="tilt-card relative rounded-3xl overflow-hidden border border-[#D4AF7A]/35 bg-[#0E0E12] p-3 shadow-2xl">
+              <div onclick="openMediaModal('youtube', 'dE_Ro8Sac2M', 'I WANT YOU ENHYPEN — Official MV')" class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1E1418] via-[#121216] to-[#0A0A0C] cursor-pointer group">
                 <img
                   id="hero-mv-poster"
-                  src="https://img.youtube.com/vi/dE_Ro8Sac2M/hqdefault.jpg"
+                  src="https://img.youtube.com/vi/dE_Ro8Sac2M/maxresdefault.jpg"
+                  onerror="this.onerror=null;this.src='https://img.youtube.com/vi/dE_Ro8Sac2M/hqdefault.jpg';"
                   alt="I Want You ENHYPEN Official MV"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  class="w-full h-full object-cover object-center opacity-95 scale-105 hover:scale-100 transition-transform duration-700"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0C] via-[#0A0A0C]/20 to-transparent"></div>
 
                 <div class="absolute top-4 left-4">
-                  <span class="px-3 py-1 rounded-full bg-black/75 border border-white/15 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#D4AF7A]">
+                  <span class="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#D4AF7A]">
                     THE SIN : PARALLEL WORLD
                   </span>
                 </div>
 
-                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-black/80 border border-white/10 flex items-center justify-between gap-2">
+                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-black/80 backdrop-blur-md border border-white/10 flex items-center justify-between gap-2">
                   <div>
                     <div class="font-cinzel text-sm font-bold tracking-[0.18em] text-[#F8F8FA]">I WANT YOU ENHYPEN</div>
                     <div class="text-[11px] text-[#D4AF7A]">Click to Play Official MV ▶</div>
                   </div>
-                  <span class="w-10 h-10 rounded-full bg-[#A61C34] text-white flex items-center justify-center shadow-lg">▶</span>
+                  <span class="w-10 h-10 rounded-full bg-[#A61C34] hover:bg-[#C2223E] text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105">▶</span>
                 </div>
               </div>
             </div>
@@ -254,27 +262,27 @@
       </div>
 
       <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <button onclick="switchView('profile')" class="editorial-card p-5 text-left">
+        <button onclick="switchView('profile')" class="editorial-card tilt-card p-5 text-left">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#D4AF7A] mb-2">01 // DOSSIER</div>
           <div class="font-cinzel text-lg font-bold text-[#F8F8FA]">PROFILE</div>
           <p class="text-xs text-[#9A9AA5] mt-2">Verified biography of Park Jong-seong (Jay).</p>
         </button>
-        <button onclick="switchView('music')" class="editorial-card p-5 text-left">
+        <button onclick="switchView('music')" class="editorial-card tilt-card p-5 text-left">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#A61C34] mb-2">02 // AUDIO</div>
           <div class="font-cinzel text-lg font-bold text-[#F8F8FA]">MUSIC</div>
           <p class="text-xs text-[#9A9AA5] mt-2">Discography &amp; Spotify embeds.</p>
         </button>
-        <button onclick="switchView('videos')" class="editorial-card p-5 text-left">
+        <button onclick="switchView('videos')" class="editorial-card tilt-card p-5 text-left">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#D4AF7A] mb-2">03 // CINEMA</div>
           <div class="font-cinzel text-lg font-bold text-[#F8F8FA]">VIDEOS</div>
           <p class="text-xs text-[#9A9AA5] mt-2">Official MVs, variety &amp; fancams.</p>
         </button>
-        <button onclick="switchView('gallery')" class="editorial-card p-5 text-left">
+        <button onclick="switchView('gallery')" class="editorial-card tilt-card p-5 text-left">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#A61C34] mb-2">04 // VISUALS</div>
           <div class="font-cinzel text-lg font-bold text-[#F8F8FA]">GALLERY</div>
           <p class="text-xs text-[#9A9AA5] mt-2">Era stills &amp; lightbox preview.</p>
         </button>
-        <button onclick="switchView('collaborations')" class="editorial-card p-5 text-left">
+        <button onclick="switchView('collaborations')" class="editorial-card tilt-card p-5 text-left">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#D4AF7A] mb-2">05 // CREDITS</div>
           <div class="font-cinzel text-lg font-bold text-[#F8F8FA]">COLLABS</div>
           <p class="text-xs text-[#9A9AA5] mt-2">Solo collabs, gear &amp; credits.</p>
@@ -373,6 +381,26 @@
       <div class="px-5 py-3.5 border-t border-white/10 flex items-center justify-between gap-3 bg-[#141418]">
         <span id="media-modal-note" class="text-xs text-[#9A9AA5]">Official Embedded Stream</span>
         <a id="media-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-outline px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase shrink-0">Open External ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="w-full max-w-4xl rounded-3xl bg-[#141418] border border-[#D4AF7A]/40 overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 truncate">
+          <span id="lightbox-era" class="px-2.5 py-0.5 rounded-full bg-[#A61C34] text-[10px] font-bold tracking-widest uppercase text-white">ERA</span>
+          <h4 id="lightbox-title" class="font-cinzel text-sm font-bold text-[#F8F8FA] truncate">Gallery Preview</h4>
+        </div>
+        <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#A61C34] text-white flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-4 sm:p-6 bg-[#0A0A0C] flex flex-col items-center">
+        <img id="lightbox-img" src="" alt="Gallery Preview" class="max-h-[65vh] w-auto rounded-2xl object-contain border border-white/10" />
+        <div class="w-full mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p id="lightbox-caption" class="text-xs sm:text-sm text-[#9A9AA5]"></p>
+          <a id="lightbox-source" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-outline px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase shrink-0 text-center">Official Vault ↗</a>
+        </div>
       </div>
     </div>
   </div>
@@ -849,6 +877,24 @@
       modal.classList.remove('flex');
     }
 
+    function initTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4;
+          const rotateY = ((x - centerX) / centerX) * 4;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
     function escapeQuotes(str) { return String(str).replace(/'/g, "\\'"); }
 
     document.addEventListener('mousemove', (e) => {
@@ -875,6 +921,7 @@
       renderAlbums();
       renderVideos();
       renderGallery();
+      initTiltCards();
     });
   </script>
 </body>
