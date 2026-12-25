@@ -377,25 +377,9 @@
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
-    <div class="w-full max-w-4xl rounded-3xl bg-[#141418] border border-[#D4AF7A]/40 overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 truncate">
-          <span id="lightbox-era" class="px-2.5 py-0.5 rounded-full bg-[#A61C34] text-[10px] font-bold tracking-widest uppercase text-white">ERA</span>
-          <h4 id="lightbox-title" class="font-cinzel text-sm font-bold text-[#F8F8FA] truncate">Gallery Preview</h4>
-        </div>
-        <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#A61C34] text-white flex items-center justify-center">✕</button>
-      </div>
-      <div class="p-4 sm:p-6 bg-[#0A0A0C] flex flex-col items-center">
-        <img id="lightbox-img" src="" alt="Gallery Preview" class="max-h-[65vh] w-auto rounded-2xl object-contain border border-white/10" />
-        <div class="w-full mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p id="lightbox-caption" class="text-xs sm:text-sm text-[#9A9AA5]"></p>
-          <a id="lightbox-source" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-outline px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase shrink-0 text-center">Official Vault ↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
+  <script>
+    const YT_I_WANT_YOU_ID = 'dE_Ro8Sac2M';
+    const SPOTIFY_I_WANT_YOU = 'https://open.spotify.com/track/2C9poZVeujCvZsZ7RmI0gZ?si=f56837d9282340f4';
 
     // Nama file sederhana di root repo GitHub (tanpa slash/folder), mendukung s/d 10 foto
     const JAY_PHOTO_ASSETS = [
