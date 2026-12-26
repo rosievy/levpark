@@ -60,6 +60,7 @@
         rgba(212, 175, 122, 0.06) 35%,
         transparent 70%
       );
+      transition: opacity 0.4s ease;
     }
 
     .editorial-grain {
@@ -93,7 +94,10 @@
       box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.75), 0 0 24px rgba(166, 28, 52, 0.12);
     }
 
-    .tilt-card { transform-style: preserve-3d; will-change: transform; }
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
 
     .text-gold-gradient {
       background: linear-gradient(135deg, #F5E2C0 0%, #D4AF7A 45%, #A67C46 100%);
@@ -125,13 +129,20 @@
       color: #F8F8FA;
     }
 
-    .view-section { display: none; opacity: 0; transform: translateY(12px); }
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+    }
     .view-section.active {
       display: block;
       animation: viewFadeIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes viewFadeIn {
-      to { opacity: 1; transform: translateY(0); }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -141,7 +152,9 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .group:hover .vinyl-disc { animation: slowSpin 10s linear infinite; }
+    .group:hover .vinyl-disc {
+      animation: slowSpin 10s linear infinite;
+    }
 
     .accordion-content {
       max-height: 0;
@@ -149,8 +162,13 @@
       transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       opacity: 0;
     }
-    .accordion-item.open .accordion-content { max-height: 900px; opacity: 1; }
-    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+    .accordion-item.open .accordion-content {
+      max-height: 900px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
 
     @keyframes jayMarqueeScroll {
       0% { transform: translateX(0); }
@@ -175,10 +193,11 @@
 </head>
 <body class="antialiased selection:bg-[#A61C34] selection:text-[#F8F8FA]">
 
+  <!-- Ambient Cursor Glow & Editorial Grain -->
   <div id="ambient-spotlight"></div>
   <div class="editorial-grain"></div>
 
-  <!-- Navigation -->
+  <!-- FLOATING GLASSMORPHIC NAVIGATION BAR -->
   <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6">
     <nav class="glass-nav max-w-7xl mx-auto rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
       <button onclick="switchView('home')" class="flex items-center gap-3 text-left group shrink-0 focus:outline-none">
@@ -233,12 +252,18 @@
     </div>
   </header>
 
+  <!-- MAIN SPA CONTENT CONTAINER -->
   <main class="relative z-10 pt-24 sm:pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
 
-    <!-- VIEW 1: HOME (Diambil dari lev_park_lee_seong_cinematic_editorial_portfolio.html) -->
+    <!-- ========================================================================
+         VIEW 1: HOME (Exact Hero from lev_park_lee_seong_cinematic_editorial_portfolio.html)
+         ======================================================================== -->
     <section id="view-home" class="view-section active">
       <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#141418] via-[#0E0E12] to-[#190B10] p-6 sm:p-12 lg:p-16 shadow-2xl">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#A61C34]/20 blur-[110px] pointer-events-none"></div>
+        <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-[#D4AF7A]/12 blur-[100px] pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-[#D4AF7A]/30 text-[11px] tracking-[0.2em] uppercase text-[#D4AF7A]">
               <span class="w-2 h-2 rounded-full bg-[#A61C34] animate-pulse"></span>
@@ -262,7 +287,7 @@
               <a href="https://x.com/bejavt" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-[#A61C34]/25 border border-[#A61C34]/65 hover:bg-[#A61C34]/35 transition-all group">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#D4AF7A]">ROLEPLAY PERSONA</span>
-                  <span class="text-xs text-[#F8F8FA]">↗</span>
+                  <span class="text-xs text-[#F8F8FA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
                 </div>
                 <div class="font-cinzel text-base font-bold tracking-wider text-[#F8F8FA] mt-1">LEV PARK</div>
                 <div class="text-xs text-[#9A9AA5] mt-0.5">Park Lee-seong &bull; Official X Account</div>
@@ -271,7 +296,7 @@
               <button onclick="switchView('profile')" class="p-4 rounded-2xl bg-[#A61C34]/25 border border-[#A61C34]/65 hover:bg-[#A61C34]/35 transition-all text-left group">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF6B85]">ARTIST REFERENCE</span>
-                  <span class="text-xs text-[#FF8FA3]">&rarr;</span>
+                  <span class="text-xs text-[#FF8FA3] group-hover:translate-x-0.5 transition-transform">&rarr;</span>
                 </div>
                 <div class="font-cinzel text-base font-bold tracking-wider text-[#F8F8FA] mt-1">JAY (PARK JONG-SEONG)</div>
                 <div class="text-xs text-[#F5B8C4] mt-0.5">ENHYPEN &bull; Belift Lab / HYBE</div>
@@ -279,9 +304,9 @@
             </div>
 
             <div class="pt-2">
-              <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center justify-between mb-2 gap-2">
                 <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#D4AF7A]">JAY EDITORIAL REEL // @J.P.EMERALD</span>
-                <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 border border-[#D4AF7A]/35 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#F8F8FA]">
+                <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 border border-[#D4AF7A]/35 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#F8F8FA] shrink-0">
                   + Upload Foto Lokal
                   <input id="local-jay-upload" type="file" accept="image/*" multiple class="hidden" onchange="handleLocalJayUpload(event)" />
                 </label>
@@ -290,7 +315,7 @@
                 <div id="hero-jay-carousel" class="jay-marquee-track gap-2.5"></div>
               </div>
               <p class="text-[10px] text-[#9A9AA5] mt-1.5">
-                Upload foto langsung ke folder utama repo GitHub dengan nama <code class="text-[#D4AF7A]">jay-01.jfif</code> s/d <code class="text-[#D4AF7A]">jay-10.jfif</code> (atau <code class="text-[#D4AF7A]">.jpg</code>/<code class="text-[#D4AF7A]">.jpeg</code>/<code class="text-[#D4AF7A]">.png</code>/<code class="text-[#D4AF7A]">.webp</code>), atau klik <strong>+ Upload Foto Lokal</strong>.
+                Upload foto langsung ke folder utama repo GitHub dengan nama <code class="text-[#D4AF7A]">jay-01.jfif</code> s/d <code class="text-[#D4AF7A]">jay-08.jfif</code> (atau <code class="text-[#D4AF7A]">.jpg</code>/<code class="text-[#D4AF7A]">.jpeg</code>/<code class="text-[#D4AF7A]">.png</code>/<code class="text-[#D4AF7A]">.webp</code>), atau klik <strong>+ Upload Foto Lokal</strong>.
               </p>
             </div>
           </div>
@@ -300,7 +325,8 @@
               <div onclick="openMediaModal('youtube', 'dE_Ro8Sac2M', 'I WANT YOU ENHYPEN — Official MV')" class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#141418] cursor-pointer group">
                 <img
                   id="hero-mv-poster"
-                  src="https://img.youtube.com/vi/dE_Ro8Sac2M/hqdefault.jpg"
+                  src="https://img.youtube.com/vi/dE_Ro8Sac2M/maxresdefault.jpg"
+                  onerror="this.onerror=null;this.src='https://img.youtube.com/vi/dE_Ro8Sac2M/hqdefault.jpg';"
                   alt="I Want You ENHYPEN Official MV"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -329,33 +355,35 @@
       <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <button onclick="switchView('profile')" class="editorial-card tilt-card p-5 text-left group">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#D4AF7A] mb-2">01 // DOSSIER</div>
-          <div class="font-cinzel text-lg font-bold text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">PROFILE</div>
-          <p class="text-xs text-[#9A9AA5] mt-2">Verified biography of Park Jong-seong (Jay).</p>
+          <div class="font-cinzel text-lg font-bold tracking-[0.14em] text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">PROFILE</div>
+          <p class="text-xs text-[#9A9AA5] mt-2 leading-relaxed">Verified biography of Park Jong-seong (Jay), stats, trilingual fluency &amp; artistry.</p>
         </button>
         <button onclick="switchView('music')" class="editorial-card tilt-card p-5 text-left group">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#A61C34] mb-2">02 // AUDIO</div>
-          <div class="font-cinzel text-lg font-bold text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">MUSIC</div>
-          <p class="text-xs text-[#9A9AA5] mt-2">15 eras from 2020 to 2026 &amp; Spotify embeds.</p>
+          <div class="font-cinzel text-lg font-bold tracking-[0.14em] text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">MUSIC</div>
+          <p class="text-xs text-[#9A9AA5] mt-2 leading-relaxed">15 eras from I-LAND (2020) to THE SIN : PARALLEL WORLD (2026) with live Spotify embeds.</p>
         </button>
         <button onclick="switchView('videos')" class="editorial-card tilt-card p-5 text-left group">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#D4AF7A] mb-2">03 // CINEMA</div>
-          <div class="font-cinzel text-lg font-bold text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">VIDEOS</div>
-          <p class="text-xs text-[#9A9AA5] mt-2">Official MVs, variety &amp; fancams.</p>
+          <div class="font-cinzel text-lg font-bold tracking-[0.14em] text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">VIDEOS</div>
+          <p class="text-xs text-[#9A9AA5] mt-2 leading-relaxed">Official MVs, Shh the Secret Chef solo variety, acoustic guitar lives &amp; fancams.</p>
         </button>
         <button onclick="switchView('gallery')" class="editorial-card tilt-card p-5 text-left group">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#A61C34] mb-2">04 // VISUALS</div>
-          <div class="font-cinzel text-lg font-bold text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">GALLERY</div>
-          <p class="text-xs text-[#9A9AA5] mt-2">Era stills &amp; lightbox preview.</p>
+          <div class="font-cinzel text-lg font-bold tracking-[0.14em] text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">GALLERY</div>
+          <p class="text-xs text-[#9A9AA5] mt-2 leading-relaxed">Era concept stills, lightbox showcase, and direct links to 4K Weverse &amp; Getty vaults.</p>
         </button>
         <button onclick="switchView('collaborations')" class="editorial-card tilt-card p-5 text-left group">
           <div class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#D4AF7A] mb-2">05 // CREDITS</div>
-          <div class="font-cinzel text-lg font-bold text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">COLLABS</div>
-          <p class="text-xs text-[#9A9AA5] mt-2">Solo collabs, gear &amp; credits.</p>
+          <div class="font-cinzel text-lg font-bold tracking-[0.14em] text-[#F8F8FA] group-hover:text-[#D4AF7A] transition-colors">COLLABS</div>
+          <p class="text-xs text-[#9A9AA5] mt-2 leading-relaxed">GLAY, MAX, Epiphone Rubine Red SG signature guitar, luxury houses &amp; KOMCA credits.</p>
         </button>
       </div>
     </section>
 
-    <!-- VIEW 2: PROFILE (Lengkap dari levpark.html) -->
+    <!-- ========================================================================
+         VIEW 2: PROFILE (from levpark.html)
+         ======================================================================== -->
     <section id="view-profile" class="view-section">
       <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div>
@@ -373,11 +401,20 @@
         <div class="lg:col-span-5 space-y-6">
           <div class="editorial-card tilt-card p-4 relative overflow-hidden">
             <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#0E0E12]">
-              <img src="https://img.youtube.com/vi/8oHZYE_0Ndk/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/8oHZYE_0Ndk/hqdefault.jpg';" alt="Jay Always Cover Portrait" class="w-full h-full object-cover object-center" />
+              <img
+                src="https://img.youtube.com/vi/8oHZYE_0Ndk/maxresdefault.jpg"
+                onerror="this.onerror=null;this.src='https://img.youtube.com/vi/8oHZYE_0Ndk/hqdefault.jpg';"
+                alt="Jay Always Cover Portrait"
+                class="w-full h-full object-cover object-center"
+              />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0C] via-transparent to-black/30"></div>
               <div class="absolute top-3 left-3 flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#D4AF7A]/40 text-[10px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">제이 &bull; 박종성</span>
-                <span class="px-3 py-1 rounded-full bg-[#A61C34]/90 text-[10px] font-bold tracking-[0.18em] uppercase text-white">BELIFT LAB</span>
+                <span class="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#D4AF7A]/40 text-[10px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">
+                  제이 &bull; 박종성
+                </span>
+                <span class="px-3 py-1 rounded-full bg-[#A61C34]/90 text-[10px] font-bold tracking-[0.18em] uppercase text-white">
+                  BELIFT LAB
+                </span>
               </div>
               <div class="absolute bottom-3 left-3 right-3 p-4 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 space-y-1">
                 <div class="text-[10px] tracking-[0.2em] uppercase text-[#D4AF7A]">I-LAND FINALIST (2ND PLACE OVERALL)</div>
@@ -388,56 +425,103 @@
           </div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div class="editorial-card tilt-card p-4"><div class="text-[10px] tracking-[0.2em] uppercase text-[#9A9AA5]">BIRTHDATE &amp; ZODIAC</div><div class="font-cinzel text-base font-bold text-[#F8F8FA] mt-1">APR 20, 2002</div><div class="text-xs text-[#D4AF7A] mt-0.5">Taurus &bull; Year of the Horse</div></div>
-            <div class="editorial-card tilt-card p-4"><div class="text-[10px] tracking-[0.2em] uppercase text-[#9A9AA5]">ORIGIN &amp; HERITAGE</div><div class="font-cinzel text-base font-bold text-[#F8F8FA] mt-1">SEATTLE, WA</div><div class="text-xs text-[#D4AF7A] mt-0.5">Korean-American (Moved at 9)</div></div>
-            <div class="editorial-card tilt-card p-4"><div class="text-[10px] tracking-[0.2em] uppercase text-[#9A9AA5]">HEIGHT &amp; BLOOD</div><div class="font-cinzel text-base font-bold text-[#F8F8FA] mt-1">180 CM (5'11")</div><div class="text-xs text-[#D4AF7A] mt-0.5">Blood Type B &bull; MBTI: ENTP</div></div>
-            <div class="editorial-card tilt-card p-4"><div class="text-[10px] tracking-[0.2em] uppercase text-[#9A9AA5]">LANGUAGES &amp; TOTEM</div><div class="font-cinzel text-base font-bold text-[#F8F8FA] mt-1">KR / EN / JP</div><div class="text-xs text-[#D4AF7A] mt-0.5">Trilingual &bull; 🐈‍⬛ / 🦅</div></div>
+            <div class="editorial-card tilt-card p-4">
+              <div class="text-[10px] tracking-[0.2em] uppercase text-[#9A9AA5]">BIRTHDATE &amp; ZODIAC</div>
+              <div class="font-cinzel text-base font-bold text-[#F8F8FA] mt-1">APR 20, 2002</div>
+              <div class="text-xs text-[#D4AF7A] mt-0.5">Taurus &bull; Year of the Horse</div>
+            </div>
+            <div class="editorial-card tilt-card p-4">
+              <div class="text-[10px] tracking-[0.2em] uppercase text-[#9A9AA5]">ORIGIN &amp; HERITAGE</div>
+              <div class="font-cinzel text-base font-bold text-[#F8F8FA] mt-1">SEATTLE, WA</div>
+              <div class="text-xs text-[#D4AF7A] mt-0.5">Korean-American (Moved at 9)</div>
+            </div>
+            <div class="editorial-card tilt-card p-4">
+              <div class="text-[10px] tracking-[0.2em] uppercase text-[#9A9AA5]">HEIGHT &amp; BLOOD</div>
+              <div class="font-cinzel text-base font-bold text-[#F8F8FA] mt-1">180 CM (5'11")</div>
+              <div class="text-xs text-[#D4AF7A] mt-0.5">Blood Type B &bull; MBTI: ENTP</div>
+            </div>
+            <div class="editorial-card tilt-card p-4">
+              <div class="text-[10px] tracking-[0.2em] uppercase text-[#9A9AA5]">LANGUAGES &amp; TOTEM</div>
+              <div class="font-cinzel text-base font-bold text-[#F8F8FA] mt-1">KR / EN / JP</div>
+              <div class="text-xs text-[#D4AF7A] mt-0.5">Trilingual &bull; 🐈‍⬛ / 🦅</div>
+            </div>
           </div>
         </div>
 
         <div class="lg:col-span-7 space-y-5">
           <div class="editorial-card p-6 space-y-4">
-            <h3 class="font-cinzel text-lg font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">VERIFIED IDENTITY &amp; ARTISTRY</h3>
+            <h3 class="font-cinzel text-lg font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">
+              VERIFIED IDENTITY &amp; ARTISTRY
+            </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5"><span class="text-[11px] uppercase tracking-wider text-[#9A9AA5] block">Stage &amp; Birth Name</span><span class="font-semibold text-[#F8F8FA]">Jay (제이) / Jay Park &bull; Park Jong-seong (박종성)</span></div>
-              <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5"><span class="text-[11px] uppercase tracking-wider text-[#9A9AA5] block">Education</span><span class="font-semibold text-[#F8F8FA]">Hanlim Multi Art School (Practical Dance Dept. — Graduated)</span></div>
-              <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5"><span class="text-[11px] uppercase tracking-wider text-[#9A9AA5] block">Personality Evolution</span><span class="font-semibold text-[#F8F8FA]">ENTP (Previously ENFJ)</span></div>
-              <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5"><span class="text-[11px] uppercase tracking-wider text-[#9A9AA5] block">Signature Instrument</span><span class="font-semibold text-[#D4AF7A]">Epiphone Jay 'Raoul' SG Tribute Plus (Rubine Red)</span></div>
+              <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                <span class="text-[11px] uppercase tracking-wider text-[#9A9AA5] block">Stage &amp; Birth Name</span>
+                <span class="font-semibold text-[#F8F8FA]">Jay (제이) / Jay Park &bull; Park Jong-seong (박종성)</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                <span class="text-[11px] uppercase tracking-wider text-[#9A9AA5] block">Education</span>
+                <span class="font-semibold text-[#F8F8FA]">Hanlim Multi Art School (Practical Dance Dept. — Graduated)</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                <span class="text-[11px] uppercase tracking-wider text-[#9A9AA5] block">Personality Evolution</span>
+                <span class="font-semibold text-[#F8F8FA]">ENTP (Previously ENFJ)</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+                <span class="text-[11px] uppercase tracking-wider text-[#9A9AA5] block">Signature Instrument</span>
+                <span class="font-semibold text-[#D4AF7A]">Epiphone Jay 'Raoul' SG Tribute Plus (Rubine Red)</span>
+              </div>
             </div>
+            <p class="text-sm text-[#9A9AA5] leading-relaxed pt-1">
+              Renowned for his razor-sharp stage presence, sartorial passion for luxury fashion, culinary mastery showcased on his solo variety program <em class="text-[#F8F8FA]">Shh, the Secret Chef</em>, rock guitar virtuosity, and expanding songwriting and production discography across <em class="text-[#F8F8FA]">Sweet Venom</em>, <em class="text-[#F8F8FA]">whodunit</em>, <em class="text-[#F8F8FA]">Highway 1009</em>, <em class="text-[#F8F8FA]">Helium</em>, and <em class="text-[#F8F8FA]">ILY Season</em>.
+            </p>
           </div>
 
           <div class="editorial-card accordion-item open">
             <button onclick="toggleAccordion(this)" class="w-full p-5 flex items-center justify-between text-left">
-              <span class="font-cinzel text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-[#F8F8FA]">01. SONGWRITING, PRODUCTION &amp; SIGNATURE GUITAR</span>
+              <span class="font-cinzel text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-[#F8F8FA]">
+                01. SONGWRITING, PRODUCTION &amp; SIGNATURE GUITAR
+              </span>
               <span class="accordion-chevron text-[#D4AF7A] transition-transform duration-300">▼</span>
             </button>
             <div class="accordion-content px-5 pb-5 text-sm text-[#9A9AA5] space-y-3">
-              <p>Jay actively writes lyrics, composes melodies, and produces tracks for ENHYPEN—including <em>Helium</em> (<em>DESIRE : UNLEASH</em>, 2025) and <em>Highway 1009</em> (<em>ROMANCE : UNTOLD</em>, 2024).</p>
-              <p>In June 2026, Gibson/Epiphone unveiled the <strong class="text-[#D4AF7A]">Epiphone Jay 'Raoul' SG Tribute Plus</strong> in Rubine Red.</p>
+              <p>
+                Jay actively writes lyrics, composes melodies, and produces tracks for ENHYPEN and international rock collaborations. Notably, he served as <strong class="text-[#F8F8FA]">Main Producer, Lyricist, and Composer</strong> on <em>Helium</em> (<em>DESIRE : UNLEASH</em>, 2025) and crafted the fan-dedicated anthem <em>Highway 1009</em> (<em>ROMANCE : UNTOLD</em>, 2024).
+              </p>
+              <p>
+                In June 2026, Gibson/Epiphone unveiled his official custom artist model, the <strong class="text-[#D4AF7A]">Epiphone Jay 'Raoul' SG Tribute Plus</strong> finished in signature Rubine Red—an aesthetic cornerstone of this portfolio.
+              </p>
             </div>
           </div>
 
           <div class="editorial-card accordion-item">
             <button onclick="toggleAccordion(this)" class="w-full p-5 flex items-center justify-between text-left">
-              <span class="font-cinzel text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-[#F8F8FA]">02. CULINARY ARTS &amp; SHH, THE SECRET CHEF</span>
+              <span class="font-cinzel text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-[#F8F8FA]">
+                02. CULINARY ARTS &amp; SHH, THE SECRET CHEF
+              </span>
               <span class="accordion-chevron text-[#D4AF7A] transition-transform duration-300">▼</span>
             </button>
-            <div class="accordion-content px-5 pb-5 text-sm text-[#9A9AA5]">
-              <p>Jay launched <strong class="text-[#F8F8FA]">Shh, the Secret Chef (쉿! 비밀요리사)</strong> in September–October 2026 alongside Chef Edward Lee and Chef Jung Ji-sun.</p>
+            <div class="accordion-content px-5 pb-5 text-sm text-[#9A9AA5] space-y-3">
+              <p>
+                Long celebrated by ENGENE as ENHYPEN's resident chef, Jay launched his dedicated culinary variety show <strong class="text-[#F8F8FA]">Shh, the Secret Chef (쉿! 비밀요리사)</strong> in September–October 2026, collaborating alongside world-renowned culinary masters including <strong class="text-[#D4AF7A]">Chef Edward Lee</strong> and <strong class="text-[#D4AF7A]">Chef Jung Ji-sun</strong>.
+              </p>
             </div>
           </div>
 
           <div class="editorial-card accordion-item open">
             <button onclick="toggleAccordion(this)" class="w-full p-5 flex items-center justify-between text-left">
-              <span class="font-cinzel text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-[#F8F8FA]">03. VERIFIED AGENCY &amp; ENCYCLOPEDIA SOURCES</span>
+              <span class="font-cinzel text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-[#F8F8FA]">
+                03. VERIFIED AGENCY &amp; ENCYCLOPEDIA SOURCES
+              </span>
               <span class="accordion-chevron text-[#D4AF7A] transition-transform duration-300">▼</span>
             </button>
             <div class="accordion-content px-5 pb-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
-                <a href="https://www.beliftlab.com/artist/profile/ENHYPEN" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs text-[#F8F8FA] flex justify-between"><span>Belift Lab Official</span><span class="text-[#D4AF7A]">↗</span></a>
-                <a href="https://id.wikipedia.org/wiki/Park_Jong_Seong" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs text-[#F8F8FA] flex justify-between"><span>Wikipedia Bio</span><span class="text-[#D4AF7A]">↗</span></a>
-                <a href="https://kprofiles.com/jay-enhypen-profile/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs text-[#F8F8FA] flex justify-between"><span>Kpop Profiles</span><span class="text-[#D4AF7A]">↗</span></a>
-                <a href="https://enhypen.fandom.com/wiki/Jay" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs text-[#F8F8FA] flex justify-between"><span>ENHYPEN Wiki</span><span class="text-[#D4AF7A]">↗</span></a>
+                <a href="https://www.beliftlab.com/artist/profile/ENHYPEN" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs font-medium text-[#F8F8FA] flex items-center justify-between transition-all"><span>Belift Lab Official</span><span class="text-[#D4AF7A]">↗</span></a>
+                <a href="https://id.wikipedia.org/wiki/Park_Jong_Seong" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs font-medium text-[#F8F8FA] flex items-center justify-between transition-all"><span>Wikipedia Bio</span><span class="text-[#D4AF7A]">↗</span></a>
+                <a href="https://kprofiles.com/jay-enhypen-profile/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs font-medium text-[#F8F8FA] flex items-center justify-between transition-all"><span>Kpop Profiles</span><span class="text-[#D4AF7A]">↗</span></a>
+                <a href="https://enhypen.fandom.com/wiki/Jay" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs font-medium text-[#F8F8FA] flex items-center justify-between transition-all"><span>ENHYPEN Wiki</span><span class="text-[#D4AF7A]">↗</span></a>
+                <a href="https://kpop.fandom.com/wiki/Jay_(ENHYPEN)" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs font-medium text-[#F8F8FA] flex items-center justify-between transition-all"><span>Kpop Wiki</span><span class="text-[#D4AF7A]">↗</span></a>
+                <a href="https://kpopping.com/profiles/idol/Jay3" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/[0.03] hover:bg-[#A61C34]/20 border border-white/10 text-xs font-medium text-[#F8F8FA] flex items-center justify-between transition-all"><span>Kpopping Profile</span><span class="text-[#D4AF7A]">↗</span></a>
               </div>
             </div>
           </div>
@@ -445,38 +529,98 @@
       </div>
     </section>
 
-    <!-- VIEW 3: ENHYPEN -->
+    <!-- ========================================================================
+         VIEW 3: ENHYPEN (4-Era Chronicles)
+         ======================================================================== -->
     <section id="view-enhypen" class="view-section">
       <div class="mb-8 border-b border-white/10 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <div class="text-xs font-bold tracking-[0.24em] uppercase text-[#D4AF7A]">BELIFT LAB &bull; HYBE LABELS</div>
-          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">ENHYPEN <span class="text-[#9A9AA5] font-normal text-xl sm:text-3xl">// CHRONICLES</span></h2>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">
+            ENHYPEN <span class="text-[#9A9AA5] font-normal text-xl sm:text-3xl">// CHRONICLES</span>
+          </h2>
         </div>
         <div class="flex flex-wrap gap-2">
           <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#F8F8FA]">6-MEMBER LINEUP</span>
           <span class="px-3 py-1.5 rounded-full bg-[#A61C34]/20 border border-[#A61C34]/50 text-xs text-[#D4AF7A] font-semibold">FANDOM: ENGENE</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#F8F8FA]">DEBUT: NOV 30, 2020</span>
         </div>
       </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="editorial-card tilt-card p-6"><div class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A] mb-2">ERA I // 2020</div><h3 class="font-cinzel text-xl font-bold text-[#F8F8FA] mb-2">PRE-DEBUT &amp; I-LAND FORMATION</h3><p class="text-sm text-[#9A9AA5]">Formed via I-LAND (2020) under Belift Lab, continuing as a 6-member lineup alongside ENGENE.</p></div>
-        <div class="editorial-card tilt-card p-6"><div class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A] mb-2">ERA II // NOV 2020 – 2021</div><h3 class="font-cinzel text-xl font-bold text-[#F8F8FA] mb-2">DEBUT &amp; MILLION-SELLER</h3><p class="text-sm text-[#9A9AA5]">Debuted with BORDER : DAY ONE and reached first million-seller status with DIMENSION : DILEMMA.</p></div>
-        <div class="editorial-card tilt-card p-6"><div class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A] mb-2">ERA III // 2022 – 2023</div><h3 class="font-cinzel text-xl font-bold text-[#F8F8FA] mb-2">WORLD TOURS &amp; BLOOD SERIES</h3><p class="text-sm text-[#9A9AA5]">MANIFESTO &amp; FATE tours alongside DARK BLOOD and ORANGE BLOOD.</p></div>
-        <div class="editorial-card tilt-card p-6"><div class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A] mb-2">ERA IV // 2024 – 2026</div><h3 class="font-cinzel text-xl font-bold text-[#F8F8FA] mb-2">ROMANCE, DESIRE &amp; THE SIN</h3><p class="text-sm text-[#9A9AA5]">ROMANCE : UNTOLD, DESIRE : UNLEASH, and THE SIN trilogy (VANISH, BLISS, PARALLEL WORLD).</p></div>
+        <div class="editorial-card tilt-card p-6 sm:p-7">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-[#A61C34]/20 border border-[#A61C34]/40 text-[11px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">ERA I // 2020</span>
+            <span class="font-cinzel text-xs text-[#9A9AA5]">GENESIS</span>
+          </div>
+          <h3 class="font-cinzel text-xl font-bold tracking-wider text-[#F8F8FA] mb-3">PRE-DEBUT &amp; I-LAND FORMATION</h3>
+          <p class="text-sm text-[#9A9AA5] leading-relaxed">
+            Formed through the Mnet survival program <strong class="text-[#F8F8FA]">I-LAND</strong> (June–September 2020) under Belift Lab (a joint venture of CJ ENM and HYBE), continuing as a <strong class="text-[#F8F8FA]">6-member lineup</strong> alongside their official fandom <strong class="text-[#D4AF7A]">ENGENE</strong>.
+          </p>
+        </div>
+
+        <div class="editorial-card tilt-card p-6 sm:p-7">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-[#D4AF7A]/15 border border-[#D4AF7A]/40 text-[11px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">ERA II // NOV 2020 – 2021</span>
+            <span class="font-cinzel text-xs text-[#9A9AA5]">MILLION-SELLER</span>
+          </div>
+          <h3 class="font-cinzel text-xl font-bold tracking-wider text-[#F8F8FA] mb-3">DEBUT &amp; EARLY GLOBAL ASCENSION</h3>
+          <p class="text-sm text-[#9A9AA5] leading-relaxed">
+            Debuted on November 30, 2020 with <em class="text-[#F8F8FA]">BORDER : DAY ONE</em> ("Given-Taken"), followed by <em class="text-[#F8F8FA]">BORDER : CARNIVAL</em> (April 2021) and Japanese debut single <em class="text-[#F8F8FA]">BORDER : Hakanai</em> (July 2021). In October 2021, <strong class="text-[#F8F8FA]">DIMENSION : DILEMMA</strong> achieved their landmark <strong class="text-[#D4AF7A]">first million-seller</strong> milestone.
+          </p>
+        </div>
+
+        <div class="editorial-card tilt-card p-6 sm:p-7">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-[#A61C34]/20 border border-[#A61C34]/40 text-[11px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">ERA III // 2022 – 2023</span>
+            <span class="font-cinzel text-xs text-[#9A9AA5]">WORLD TOURS</span>
+          </div>
+          <h3 class="font-cinzel text-xl font-bold tracking-wider text-[#F8F8FA] mb-3">REPACKAGE, STADIUM TOURS &amp; BLOOD SERIES</h3>
+          <p class="text-sm text-[#9A9AA5] leading-relaxed">
+            Expanded rapidly with <em class="text-[#F8F8FA]">DIMENSION : ANSWER</em> (Jan 2022), <em class="text-[#F8F8FA]">MANIFESTO : DAY 1</em> (Jul 2022), Japanese studio album <em class="text-[#F8F8FA]">Sadame</em> (Oct 2022), and their first world tour <strong class="text-[#F8F8FA]">MANIFESTO</strong>. In 2023, <em class="text-[#F8F8FA]">DARK BLOOD</em> and <em class="text-[#F8F8FA]">ORANGE BLOOD</em> propelled the <strong class="text-[#D4AF7A]">FATE World Tour</strong>.
+          </p>
+        </div>
+
+        <div class="editorial-card tilt-card p-6 sm:p-7">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-[#D4AF7A]/15 border border-[#D4AF7A]/40 text-[11px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">ERA IV // 2024 – 2026</span>
+            <span class="font-cinzel text-xs text-[#9A9AA5]">THE SIN ERA</span>
+          </div>
+          <h3 class="font-cinzel text-xl font-bold tracking-wider text-[#F8F8FA] mb-3">ROMANCE, DESIRE &amp; THE SIN TRILOGY</h3>
+          <p class="text-sm text-[#9A9AA5] leading-relaxed">
+            Delivered <em class="text-[#F8F8FA]">MEMORABILIA</em> (May 2024), <em class="text-[#F8F8FA]">ROMANCE : UNTOLD</em> (Jul 2024), <em class="text-[#F8F8FA]">DESIRE : UNLEASH</em> (Jun 2025), and Japanese single <em class="text-[#F8F8FA]">YOI</em> (Jul 2025). Throughout 2026, ENHYPEN redefined dark cinematic pop with <strong class="text-[#D4AF7A]">THE SIN</strong> trilogy: <em class="text-[#F8F8FA]">VANISH</em>, <em class="text-[#F8F8FA]">BLISS</em>, and <em class="text-[#F8F8FA]">PARALLEL WORLD</em>.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- VIEW 4: MUSIC -->
+    <!-- ========================================================================
+         VIEW 4: MUSIC (15 Eras + Filters + Spotify Embed Modal)
+         ======================================================================== -->
     <section id="view-music" class="view-section">
       <div class="mb-8 border-b border-white/10 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
           <div class="text-xs font-bold tracking-[0.24em] uppercase text-[#D4AF7A]">COMPLETE AUDIO ARCHIVE (2020 – 2026)</div>
-          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">MUSIC &amp; <span class="text-gold-gradient">DISCOGRAPHY</span></h2>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">
+            MUSIC &amp; <span class="text-gold-gradient">DISCOGRAPHY</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-[#9A9AA5] mt-2">
+            Click any album sleeve or individual track to launch the interactive embedded Spotify player.
+          </p>
         </div>
         <div class="flex flex-wrap gap-2.5">
-          <a href="https://open.spotify.com/artist/5t5FqBwTcgKTaWmfEbwQY9" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#1DB954]/15 border border-[#1DB954]/45 text-xs font-semibold text-[#F8F8FA]">Spotify Artist ↗</a>
-          <a href="https://music.apple.com/us/artist/enhypen/1541011620" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#FA243C]/15 border border-[#FA243C]/45 text-xs font-semibold text-[#F8F8FA]">Apple Music ↗</a>
+          <a href="https://open.spotify.com/artist/5t5FqBwTcgKTaWmfEbwQY9" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#1DB954]/15 border border-[#1DB954]/45 text-xs font-semibold text-[#F8F8FA] flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#1DB954]"></span> Spotify Artist ↗
+          </a>
+          <a href="https://music.apple.com/us/artist/enhypen/1541011620" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#FA243C]/15 border border-[#FA243C]/45 text-xs font-semibold text-[#F8F8FA] flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#FA243C]"></span> Apple Music ↗
+          </a>
+          <a href="https://music.youtube.com/channel/UC5bxTdrcWXji987o_LlcNNA" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#FF0000]/15 border border-[#FF0000]/45 text-xs font-semibold text-[#F8F8FA] flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#FF0000]"></span> YouTube Music ↗
+          </a>
         </div>
       </div>
+
       <div id="music-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
         <button onclick="filterAlbums('ALL', this)" class="music-filter-btn active px-4 py-2 rounded-xl text-xs font-bold tracking-[0.14em] uppercase bg-[#A61C34] text-white shrink-0">ALL (15)</button>
         <button onclick="filterAlbums('PRE-DEBUT & BORDER', this)" class="music-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5] shrink-0">PRE-DEBUT &amp; BORDER</button>
@@ -486,15 +630,28 @@
         <button onclick="filterAlbums('THE SIN (2026)', this)" class="music-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5] shrink-0">THE SIN (2026)</button>
         <button onclick="filterAlbums('JP & OSTS', this)" class="music-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5] shrink-0">JP &amp; OSTS</button>
       </div>
+
       <div id="albums-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- VIEW 5: VIDEOS -->
+    <!-- ========================================================================
+         VIEW 5: VIDEOS (Category Filters + YouTube Embed Modal)
+         ======================================================================== -->
     <section id="view-videos" class="view-section">
-      <div class="mb-8 border-b border-white/10 pb-6">
-        <div class="text-xs font-bold tracking-[0.24em] uppercase text-[#D4AF7A]">CINEMA, VARIETY &amp; LIVE ARCHIVE</div>
-        <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">VISUAL <span class="text-gold-gradient">PERFORMANCES</span></h2>
+      <div class="mb-8 border-b border-white/10 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold tracking-[0.24em] uppercase text-[#D4AF7A]">CINEMA, VARIETY &amp; LIVE ARCHIVE</div>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">
+            VISUAL <span class="text-gold-gradient">PERFORMANCES</span>
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://www.youtube.com/c/HYBELABELS" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-[#F8F8FA]">HYBE LABELS ↗</a>
+          <a href="https://www.youtube.com/channel/UCArLZtok93cO5R9RI4_Y5Jw" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-[#F8F8FA]">ENHYPEN Official ↗</a>
+          <a href="https://www.youtube.com/playlist?list=PLV774w-8Q1G-fE9-l-H74s42o-Z5y18F5" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#A61C34]/20 border border-[#A61C34]/50 text-xs text-[#D4AF7A] font-semibold">Jay 200+ Fancams ↗</a>
+        </div>
       </div>
+
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
         <button onclick="filterVideos('ALL', this)" class="video-filter-btn active px-4 py-2 rounded-xl text-xs font-bold tracking-[0.14em] uppercase bg-[#A61C34] text-white shrink-0">ALL VIDEOS</button>
         <button onclick="filterVideos('MUSIC VIDEOS', this)" class="video-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5] shrink-0">MUSIC VIDEOS</button>
@@ -502,74 +659,159 @@
         <button onclick="filterVideos('LIVES & ACOUSTIC', this)" class="video-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5] shrink-0">LIVES &amp; ACOUSTIC</button>
         <button onclick="filterVideos('VIRAL & MOMENTS', this)" class="video-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5] shrink-0">CHOREOGRAPHY &amp; MOMENTS</button>
       </div>
+
       <div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
     </section>
 
-    <!-- VIEW 6: GALLERY -->
+    <!-- ========================================================================
+         VIEW 6: GALLERY (Era Filters + Lightbox Modal)
+         ======================================================================== -->
     <section id="view-gallery" class="view-section">
       <div class="mb-8 border-b border-white/10 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <div class="text-xs font-bold tracking-[0.24em] uppercase text-[#D4AF7A]">CURATED VISUAL EXHIBITION (2020 – 2026)</div>
-          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">EDITORIAL <span class="text-gold-gradient">GALLERY</span></h2>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">
+            EDITORIAL <span class="text-gold-gradient">GALLERY</span>
+          </h2>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="filterGallery('ALL', this)" class="gallery-filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#A61C34] text-white">ALL</button>
-          <button onclick="filterGallery('2020–2022', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase bg-white/5 border border-white/10 text-[#9A9AA5]">2020–2022</button>
-          <button onclick="filterGallery('2023–2024', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase bg-white/5 border border-white/10 text-[#9A9AA5]">2023–2024</button>
-          <button onclick="filterGallery('2025–2026', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase bg-white/5 border border-white/10 text-[#9A9AA5]">2025–2026</button>
+          <button onclick="filterGallery('ALL', this)" class="gallery-filter-btn active px-4 py-2 rounded-xl text-xs font-bold tracking-[0.14em] uppercase bg-[#A61C34] text-white">ALL</button>
+          <button onclick="filterGallery('2020–2022', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5]">2020–2022</button>
+          <button onclick="filterGallery('2023–2024', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5]">2023–2024</button>
+          <button onclick="filterGallery('2025–2026', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5]">2025–2026</button>
         </div>
       </div>
+
       <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- VIEW 7: COLLABORATIONS -->
+    <!-- ========================================================================
+         VIEW 7: COLLABORATIONS (Jay Solo/Gear/Credits + ENHYPEN Group Tabs)
+         ======================================================================== -->
     <section id="view-collaborations" class="view-section">
       <div class="mb-8 border-b border-white/10 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <div class="text-xs font-bold tracking-[0.24em] uppercase text-[#D4AF7A]">CROSS-INDUSTRY &amp; LUXURY PORTFOLIO</div>
-          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">COLLABORATIONS <span class="text-gold-gradient">&amp; CREDITS</span></h2>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">
+            COLLABORATIONS <span class="text-gold-gradient">&amp; CREDITS</span>
+          </h2>
         </div>
+
         <div class="inline-flex p-1.5 rounded-2xl bg-[#141418] border border-white/10">
-          <button id="collab-tab-btn-jay" onclick="switchCollabTab('jay')" class="px-4 py-2.5 rounded-xl text-xs font-bold uppercase bg-[#A61C34] text-white">JAY SOLO, GEAR &amp; CREDITS</button>
-          <button id="collab-tab-btn-group" onclick="switchCollabTab('group')" class="px-4 py-2.5 rounded-xl text-xs font-semibold uppercase text-[#9A9AA5]">ENHYPEN GROUP COLLABS</button>
+          <button id="collab-tab-btn-jay" onclick="switchCollabTab('jay')" class="px-4 py-2.5 rounded-xl text-xs font-bold tracking-[0.14em] uppercase bg-[#A61C34] text-white transition-all">
+            JAY SOLO, GEAR &amp; CREDITS
+          </button>
+          <button id="collab-tab-btn-group" onclick="switchCollabTab('group')" class="px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase text-[#9A9AA5] hover:text-white transition-all">
+            ENHYPEN GROUP COLLABS
+          </button>
         </div>
       </div>
 
-      <div id="collab-panel-jay" class="space-y-6">
+      <div id="collab-panel-jay" class="space-y-8">
         <div class="editorial-card p-6 sm:p-8 bg-gradient-to-br from-[#1B0D12] via-[#141418] to-[#141418] border-[#A61C34]/45">
-          <div class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#D4AF7A]">SIGNATURE INSTRUMENT // JUNE 2026</div>
-          <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-[#F8F8FA] mt-1">EPIPHONE &times; JAY — "JAY 'RAOUL' SG TRIBUTE PLUS" (RUBINE RED)</h3>
-          <p class="text-sm text-[#9A9AA5] mt-2">Official custom artist SG model in Rubine Red lacquer finish.</p>
-          <div class="flex flex-wrap gap-2.5 mt-4">
-            <a href="https://www.gibson.com/blogs/gibson-gazette/epiphone-partners-with-jay-of-enhypen-on-the-bold-jay-raoul-sg-tribute-plus" target="_blank" rel="noopener noreferrer" class="btn-rubine px-4 py-2.5 rounded-xl text-xs font-bold uppercase">Gibson Gazette ↗</a>
-            <a href="https://shop.weverse.io/shop/USD/artists/10/sales/62276" target="_blank" rel="noopener noreferrer" class="btn-gold-outline px-4 py-2.5 rounded-xl text-xs font-bold uppercase">Weverse Shop ↗</a>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#A61C34]/25 border border-[#A61C34]/60 text-[10px] font-bold tracking-[0.2em] uppercase text-[#D4AF7A]">
+                SIGNATURE INSTRUMENT // JUNE 2026
+              </div>
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider text-[#F8F8FA]">
+                EPIPHONE &times; JAY — "JAY 'RAOUL' SG TRIBUTE PLUS" (RUBINE RED)
+              </h3>
+              <p class="text-sm text-[#9A9AA5] leading-relaxed">
+                Crafted in partnership with Gibson &amp; Epiphone, Jay's signature SG Tribute Plus pairs classic mahogany resonance with an exclusive <strong class="text-[#F8F8FA]">Rubine Red</strong> lacquer finish.
+              </p>
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <a href="https://www.gibson.com/blogs/gibson-gazette/epiphone-partners-with-jay-of-enhypen-on-the-bold-jay-raoul-sg-tribute-plus" target="_blank" rel="noopener noreferrer" class="btn-rubine px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase">Gibson Gazette Feature ↗</a>
+                <a href="https://shop.weverse.io/shop/USD/artists/10/sales/62276" target="_blank" rel="noopener noreferrer" class="btn-gold-outline px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase">Weverse Shop Edition ↗</a>
+              </div>
+            </div>
+            <div class="lg:col-span-4">
+              <div class="rounded-2xl p-5 bg-black/50 border border-[#D4AF7A]/30 flex flex-col items-center justify-center text-center">
+                <svg class="w-28 h-28 mb-3 drop-shadow-[0_0_18px_rgba(166,28,52,0.65)]" viewBox="0 0 120 120" fill="none">
+                  <circle cx="60" cy="60" r="54" stroke="#D4AF7A" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <path d="M78 22L92 36L56 72C60 79 58 89 51 95C43 102 31 101 24 94C17 87 16 75 23 67C29 60 39 58 46 62L78 22Z" fill="#A61C34" stroke="#D4AF7A" stroke-width="1.5"/>
+                  <line x1="28" y1="90" x2="88" y2="30" stroke="#F8F8FA" stroke-width="1.2" stroke-opacity="0.85"/>
+                </svg>
+                <div class="font-cinzel text-xs font-bold tracking-[0.2em] text-[#D4AF7A]">RUBINE RED EDITION</div>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <div class="editorial-card p-6 overflow-x-auto">
+          <h3 class="font-cinzel text-lg font-bold tracking-[0.18em] uppercase text-[#D4AF7A] mb-4">VERIFIED SONGWRITING &amp; PRODUCTION CREDITS</h3>
+          <table class="w-full text-left border-collapse min-w-[580px]">
+            <thead>
+              <tr class="border-b border-white/15 text-[11px] font-bold tracking-[0.18em] uppercase text-[#9A9AA5]">
+                <th class="py-3 px-4">YEAR</th><th class="py-3 px-4">TRACK TITLE</th><th class="py-3 px-4">ALBUM / RELEASE</th><th class="py-3 px-4">ROLE</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-sm">
+              <tr><td class="py-3.5 px-4 font-cinzel text-[#D4AF7A] font-bold">2023</td><td class="py-3.5 px-4 font-semibold">Sweet Venom</td><td class="py-3.5 px-4 text-[#9A9AA5]"><em>ORANGE BLOOD</em></td><td class="py-3.5 px-4">Lyricist &amp; Composer</td></tr>
+              <tr><td class="py-3.5 px-4 font-cinzel text-[#D4AF7A] font-bold">2024</td><td class="py-3.5 px-4 font-semibold">whodunit</td><td class="py-3.5 px-4 text-[#9A9AA5]"><em>GLAY &times; JAY</em></td><td class="py-3.5 px-4">Lyricist</td></tr>
+              <tr><td class="py-3.5 px-4 font-cinzel text-[#D4AF7A] font-bold">2024</td><td class="py-3.5 px-4 font-semibold">Highway 1009</td><td class="py-3.5 px-4 text-[#9A9AA5]"><em>ROMANCE : UNTOLD</em></td><td class="py-3.5 px-4">Lyricist &amp; Composer</td></tr>
+              <tr><td class="py-3.5 px-4 font-cinzel text-[#D4AF7A] font-bold">2025</td><td class="py-3.5 px-4 font-semibold">Helium</td><td class="py-3.5 px-4 text-[#9A9AA5]"><em>DESIRE : UNLEASH</em></td><td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md bg-[#A61C34]/25 border border-[#A61C34]/60 text-xs font-bold">Main Producer</span></td></tr>
+              <tr><td class="py-3.5 px-4 font-cinzel text-[#D4AF7A] font-bold">2026</td><td class="py-3.5 px-4 font-semibold">ILY Season</td><td class="py-3.5 px-4 text-[#9A9AA5]"><em>THE SIN : PARALLEL WORLD</em></td><td class="py-3.5 px-4">Lyricist &amp; Composer</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
       <div id="collab-panel-group" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="editorial-card p-5"><h4 class="font-cinzel text-base font-bold text-[#F8F8FA]">Blockbuster (Feat. Yeonjun)</h4><p class="text-xs text-[#9A9AA5] mt-1">DIMENSION : DILEMMA (2021)</p></div>
-        <div class="editorial-card p-5"><h4 class="font-cinzel text-base font-bold text-[#F8F8FA]">Sweet Venom (Feat. Bella Poarch)</h4><p class="text-xs text-[#9A9AA5] mt-1">ORANGE BLOOD (2023)</p></div>
-        <div class="editorial-card p-5"><h4 class="font-cinzel text-base font-bold text-[#F8F8FA]">No Way Back (Feat. So!YoON!)</h4><p class="text-xs text-[#9A9AA5] mt-1">THE SIN : VANISH (2026)</p></div>
+        <div class="editorial-card p-5 space-y-2"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">2021</div><h4 class="font-cinzel text-base font-bold">Blockbuster (Feat. Yeonjun of TXT)</h4><p class="text-xs text-[#9A9AA5]">DIMENSION : DILEMMA</p></div>
+        <div class="editorial-card p-5 space-y-2"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">2022</div><h4 class="font-cinzel text-base font-bold">A Kind of Magic (Coke Studio)</h4><p class="text-xs text-[#9A9AA5]">Queen Remake Session</p></div>
+        <div class="editorial-card p-5 space-y-2"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">2023</div><h4 class="font-cinzel text-base font-bold">Sweet Venom (Feat. Bella Poarch)</h4><p class="text-xs text-[#9A9AA5]">ORANGE BLOOD</p></div>
+        <div class="editorial-card p-5 space-y-2"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">2024</div><h4 class="font-cinzel text-base font-bold">I NEED U (Spotify Singles)</h4><p class="text-xs text-[#9A9AA5]">BTS Remake</p></div>
+        <div class="editorial-card p-5 space-y-2"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">2024</div><h4 class="font-cinzel text-base font-bold">XO (Feat. JVKE)</h4><p class="text-xs text-[#9A9AA5]">ROMANCE : UNTOLD</p></div>
+        <div class="editorial-card p-5 space-y-2"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A]">2026</div><h4 class="font-cinzel text-base font-bold">No Way Back (Feat. So!YoON!)</h4><p class="text-xs text-[#9A9AA5]">THE SIN : VANISH</p></div>
       </div>
     </section>
 
-    <!-- VIEW 8: SOCIAL MEDIA -->
+    <!-- ========================================================================
+         VIEW 8: SOCIAL MEDIA DIRECTORY
+         ======================================================================== -->
     <section id="view-social" class="view-section">
       <div class="mb-8 border-b border-white/10 pb-6">
         <div class="text-xs font-bold tracking-[0.24em] uppercase text-[#D4AF7A]">VERIFIED DIGITAL CHANNELS</div>
-        <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">SOCIAL <span class="text-gold-gradient">DIRECTORY</span></h2>
+        <h2 class="font-cinzel text-3xl sm:text-5xl font-bold tracking-[0.14em] uppercase text-[#F8F8FA] mt-1">
+          SOCIAL <span class="text-gold-gradient">DIRECTORY</span>
+        </h2>
       </div>
+
+      <div class="editorial-card p-6 sm:p-8 mb-8 bg-gradient-to-r from-[#230C14] via-[#141418] to-[#141418] border-[#A61C34]/60">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#A61C34]/30 border border-[#A61C34] text-[10px] font-bold tracking-[0.2em] uppercase text-[#D4AF7A]">
+              FEATURED ROLEPLAY PERSONA ON X
+            </div>
+            <h3 class="font-cinzel text-2xl font-bold text-[#F8F8FA] mt-1">LEV PARK // PARK LEE-SEONG (<span class="text-[#D4AF7A]">@bejavt</span>)</h3>
+          </div>
+          <a href="https://x.com/bejavt" target="_blank" rel="noopener noreferrer" class="btn-rubine px-6 py-3.5 rounded-xl text-xs font-bold tracking-[0.18em] uppercase text-center shrink-0">OPEN @BEJAVT ON X ↗</a>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <a href="https://x.com/bejavt" target="_blank" rel="noopener noreferrer" class="editorial-card p-6 block"><div class="text-xs font-bold text-[#D4AF7A]">RP PERSONA</div><div class="font-cinzel text-xl font-bold text-[#F8F8FA] mt-1">@bejavt on X ↗</div></a>
-        <a href="https://www.instagram.com/enhypen/?hl=en" target="_blank" rel="noopener noreferrer" class="editorial-card p-6 block"><div class="text-xs font-bold text-[#D4AF7A]">INSTAGRAM</div><div class="font-cinzel text-xl font-bold text-[#F8F8FA] mt-1">@enhypen ↗</div></a>
-        <a href="https://open.spotify.com/artist/5t5FqBwTcgKTaWmfEbwQY9" target="_blank" rel="noopener noreferrer" class="editorial-card p-6 block"><div class="text-xs font-bold text-[#1DB954]">SPOTIFY</div><div class="font-cinzel text-xl font-bold text-[#F8F8FA] mt-1">ENHYPEN Artist ↗</div></a>
+        <div class="editorial-card p-6 space-y-3">
+          <h3 class="font-cinzel text-base font-bold text-[#F8F8FA]">INSTAGRAM</h3>
+          <a href="https://www.instagram.com/j.p.emerald/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-[#A61C34]/20 border border-[#A61C34]/50 text-xs font-bold">@j.p.emerald (Jay) ↗</a>
+          <a href="https://www.instagram.com/enhypen/?hl=en" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">@enhypen (Official) ↗</a>
+        </div>
+        <div class="editorial-card p-6 space-y-3">
+          <h3 class="font-cinzel text-base font-bold text-[#F8F8FA]">OFFICIAL X &amp; TIKTOK</h3>
+          <a href="https://x.com/ENHYPEN?lang=en" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">@ENHYPEN ↗</a>
+          <a href="https://www.tiktok.com/@enhypen?lang=en" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">TikTok @enhypen ↗</a>
+        </div>
+        <div class="editorial-card p-6 space-y-3">
+          <h3 class="font-cinzel text-base font-bold text-[#F8F8FA]">STREAMING &amp; WEVERSE</h3>
+          <a href="https://open.spotify.com/artist/5t5FqBwTcgKTaWmfEbwQY9" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-[#1DB954] font-semibold">Spotify Official ↗</a>
+          <a href="https://weverse.io/enhypen/highlight" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">Weverse Community ↗</a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Floating BGM Bar -->
+  <!-- FLOATING GLASSMORPHIC BGM BAR -->
   <div id="bgm-floating-bar" class="fixed bottom-4 left-4 z-40 glass-nav rounded-2xl px-3.5 py-2.5 flex items-center gap-3 border border-[#A61C34]/60 shadow-2xl">
     <div class="w-0 h-0 overflow-hidden opacity-0 pointer-events-none" aria-hidden="true">
       <div id="bgm-yt-player"></div>
@@ -581,14 +823,14 @@
     </div>
     <div class="min-w-0 pr-1">
       <div class="text-[9px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A] leading-none">NOW PLAYING</div>
-      <div id="bgm-track-label" class="text-xs font-semibold text-[#F8F8FA] truncate max-w-[195px] mt-0.5">
+      <div id="bgm-track-label" class="text-xs font-semibold text-[#F8F8FA] truncate max-w-[205px] mt-0.5">
         ENHYPEN — I Want You
       </div>
     </div>
     <button id="bgm-toggle-btn" onclick="toggleBgmPlayback()" aria-label="Toggle Music" class="w-8 h-8 rounded-xl bg-[#A61C34] hover:bg-[#C2223E] text-white text-xs flex items-center justify-center">❚❚</button>
   </div>
 
-  <!-- Media Modal -->
+  <!-- MEDIA MODAL -->
   <div id="media-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
     <div class="w-full max-w-4xl rounded-3xl bg-[#141418] border border-[#D4AF7A]/40 overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
@@ -606,7 +848,7 @@
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
+  <!-- LIGHTBOX MODAL -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
     <div class="w-full max-w-4xl rounded-3xl bg-[#141418] border border-[#D4AF7A]/40 overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
@@ -628,7 +870,6 @@
 
   <script>
     const YT_I_WANT_YOU_ID = 'dE_Ro8Sac2M';
-    const SPOTIFY_I_WANT_YOU = 'https://open.spotify.com/track/2C9poZVeujCvZsZ7RmI0gZ';
 
     const JAY_PHOTO_ASSETS = [
       { base: 'jay-01', title: 'JAY // SET 01 — TAILORED NOIR', era: '2025–2026', igUrl: 'https://www.instagram.com/p/Dgh_aRDn4kt/' },
@@ -645,7 +886,7 @@
     let currentGalleryEra = 'ALL';
 
     function makeEditorialFallbackDataUri(label, sublabel, accentHex) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#190C11"/><stop offset="55%" stop-color="#0E0E13"/><stop offset="100%" stop-color="${accentHex}" stop-opacity="0.45"/></linearGradient></defs><rect width="600" height="750" fill="url(#bg)"/><text x="72" y="105" fill="#D4AF7A" font-family="Georgia, serif" font-size="18" letter-spacing="6">${sublabel}</text><text x="72" y="615" fill="#F8F8FA" font-family="Georgia, serif" font-size="28" font-weight="bold">${label}</text></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#190C11"/><stop offset="55%" stop-color="#0E0E13"/><stop offset="100%" stop-color="${accentHex}" stop-opacity="0.45"/></linearGradient></defs><rect width="600" height="750" fill="url(#bg)"/><rect x="40" y="40" width="520" height="670" rx="28" fill="none" stroke="#D4AF7A" stroke-opacity="0.28" stroke-width="2"/><text x="72" y="105" fill="#D4AF7A" font-family="Georgia, serif" font-size="18" letter-spacing="6">${sublabel}</text><text x="72" y="610" fill="#F8F8FA" font-family="Georgia, serif" font-size="28" font-weight="bold" letter-spacing="2">${label.toUpperCase()}</text><text x="72" y="648" fill="#9A9AA5" font-family="sans-serif" font-size="15">Upload ${label}.jpg or use Upload Foto Lokal</text></svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
@@ -674,34 +915,36 @@
     }
 
     const ALBUMS_DATA = [
-      { title: 'I-LAND (Pre-Debut)', releaseDate: 'Jun – Sep 2020', category: 'PRE-DEBUT & BORDER', spotifyType: 'playlist', spotifyId: '6pPLuG6ol62Hh7dil6muiO', accent: '#A61C34' },
-      { title: 'BORDER : DAY ONE', releaseDate: 'Nov 30, 2020', category: 'PRE-DEBUT & BORDER', spotifyType: 'album', spotifyId: '3YxF7jTnpdNepWbO42f8lH', accent: '#D4AF7A' },
-      { title: 'BORDER : CARNIVAL', releaseDate: 'Apr 26, 2021', category: 'PRE-DEBUT & BORDER', spotifyType: 'album', spotifyId: '4LGYBcRsteiXjcPD4QQvxv', accent: '#A61C34' },
-      { title: 'DIMENSION : DILEMMA', releaseDate: 'Oct 12, 2021', category: 'DIMENSION & MANIFESTO', spotifyType: 'album', spotifyId: '5jGRqioNCSWZGBl3QmyuFI', accent: '#D4AF7A' },
-      { title: 'DIMENSION : ANSWER', releaseDate: 'Jan 10, 2022', category: 'DIMENSION & MANIFESTO', spotifyType: 'album', spotifyId: '3nOj9hsnptBEDt9ie2lra5', accent: '#A61C34' },
-      { title: 'MANIFESTO : DAY 1', releaseDate: 'Jul 4, 2022', category: 'DIMENSION & MANIFESTO', spotifyType: 'album', spotifyId: '5J8MNLLViH5zqM6VoGErz8', accent: '#D4AF7A' },
-      { title: 'DARK BLOOD', releaseDate: 'May 22, 2023', category: 'BLOOD & MEMORABILIA', spotifyType: 'album', spotifyId: '7q65W5gVANjh1j1KXLeU0f', accent: '#A61C34' },
-      { title: 'ORANGE BLOOD', releaseDate: 'Nov 17, 2023', category: 'BLOOD & MEMORABILIA', spotifyType: 'album', spotifyId: '7dsAlxH9cMgyREm8OLdWWT', accent: '#D4AF7A' },
-      { title: 'MEMORABILIA', releaseDate: 'May 13, 2024', category: 'BLOOD & MEMORABILIA', spotifyType: 'album', spotifyId: '0OhJwEzXbK9Km6GQSPdmPU', accent: '#A61C34' },
-      { title: 'ROMANCE : UNTOLD', releaseDate: 'Jul 2024', category: 'ROMANCE & DESIRE', spotifyType: 'album', spotifyId: '05I8FltCMnGa3kE38mpOkL', accent: '#D4AF7A' },
-      { title: 'DESIRE : UNLEASH', releaseDate: 'Jun 5, 2025', category: 'ROMANCE & DESIRE', spotifyType: 'album', spotifyId: '5nskZ8CFMrSNiOrceMHr4B', accent: '#A61C34' },
-      { title: 'THE SIN : VANISH', releaseDate: 'Jan 16, 2026', category: 'THE SIN (2026)', spotifyType: 'album', spotifyId: '62K0QHi2SjuhMe94kfYxq3', accent: '#A61C34' },
-      { title: 'THE SIN : BLISS', releaseDate: 'Aug 21, 2026', category: 'THE SIN (2026)', spotifyType: 'album', spotifyId: '0kldmusIh6a03fXZZvTcQi', accent: '#D4AF7A' },
-      { title: 'THE SIN : PARALLEL WORLD', releaseDate: 'Nov 23, 2026', category: 'THE SIN (2026)', spotifyType: 'album', spotifyId: '2Gv2qKwrKxUZ025POfeOmT', accent: '#A61C34' },
-      { title: 'Japanese Releases & OSTs', releaseDate: '2021 – 2026', category: 'JP & OSTS', spotifyType: 'album', spotifyId: '3SbFks7Ke2crP3O0RpfDEF', accent: '#D4AF7A' }
+      { id: 1, title: "I-LAND (Pre-Debut)", releaseDate: "June – September 2020", category: "PRE-DEBUT & BORDER", spotifyType: "playlist", spotifyId: "6pPLuG6ol62Hh7dil6muiO", accent: "#A61C34", tracks: ["Into the I-LAND", "Flicker", "Calling (Run To You)"] },
+      { id: 2, title: "BORDER : DAY ONE", releaseDate: "November 30, 2020", category: "PRE-DEBUT & BORDER", spotifyType: "album", spotifyId: "3YxF7jTnpdNepWbO42f8lH", accent: "#D4AF7A", tracks: ["Given-Taken", "Let Me In (20 CUBE)", "10 Months"] },
+      { id: 3, title: "BORDER : CARNIVAL", releaseDate: "April 26, 2021", category: "PRE-DEBUT & BORDER", spotifyType: "album", spotifyId: "4LGYBcRsteiXjcPD4QQvxv", accent: "#A61C34", tracks: ["Drunk-Dazed", "FEVER", "Not For Sale"] },
+      { id: 4, title: "DIMENSION : DILEMMA", releaseDate: "October 12, 2021", category: "DIMENSION & MANIFESTO", spotifyType: "album", spotifyId: "5jGRqioNCSWZGBl3QmyuFI", accent: "#D4AF7A", tracks: ["Tamed-Dashed", "Go Big or Go Home", "Blockbuster"] },
+      { id: 5, title: "DIMENSION : ANSWER", releaseDate: "January 10, 2022", category: "DIMENSION & MANIFESTO", spotifyType: "album", spotifyId: "3nOj9hsnptBEDt9ie2lra5", accent: "#A61C34", tracks: ["Blessed-Cursed", "Polaroid Love", "Outro : Day 2"] },
+      { id: 6, title: "MANIFESTO : DAY 1", releaseDate: "July 4, 2022", category: "DIMENSION & MANIFESTO", spotifyType: "album", spotifyId: "5J8MNLLViH5zqM6VoGErz8", accent: "#D4AF7A", tracks: ["Future Perfect (Pass the MIC)", "ParadoXXX Invasion", "SHOUT OUT"] },
+      { id: 7, title: "DARK BLOOD", releaseDate: "May 22, 2023", category: "BLOOD & MEMORABILIA", spotifyType: "album", spotifyId: "7q65W5gVANjh1j1KXLeU0f", accent: "#A61C34", tracks: ["Bite Me", "Sacrifice (Eat Me Up)", "Chaconne"] },
+      { id: 8, title: "ORANGE BLOOD", releaseDate: "November 17, 2023", category: "BLOOD & MEMORABILIA", spotifyType: "album", spotifyId: "7dsAlxH9cMgyREm8OLdWWT", accent: "#D4AF7A", tracks: ["Sweet Venom", "Still Monster", "Orange Flower"] },
+      { id: 9, title: "MEMORABILIA", releaseDate: "May 13, 2024", category: "BLOOD & MEMORABILIA", spotifyType: "album", spotifyId: "0OhJwEzXbK9Km6GQSPdmPU", accent: "#A61C34", tracks: ["One In A Billion", "Criminal Love", "Fatal Trouble"] },
+      { id: 10, title: "ROMANCE : UNTOLD", releaseDate: "July & November 2024", category: "ROMANCE & DESIRE", spotifyType: "album", spotifyId: "05I8FltCMnGa3kE38mpOkL", accent: "#D4AF7A", tracks: ["Moonstruck", "XO (Only If You Say Yes)", "Highway 1009"] },
+      { id: 11, title: "DESIRE : UNLEASH", releaseDate: "June 5, 2025", category: "ROMANCE & DESIRE", spotifyType: "album", spotifyId: "5nskZ8CFMrSNiOrceMHr4B", accent: "#A61C34", tracks: ["Bad Desire", "Outside", "Helium (Jay Main Producer)"] },
+      { id: 12, title: "THE SIN : VANISH", releaseDate: "January 16, 2026", category: "THE SIN (2026)", spotifyType: "album", spotifyId: "62K0QHi2SjuhMe94kfYxq3", accent: "#A61C34", tracks: ["No Way Back (Feat. So!YoON!)", "Knife", "Stealer"] },
+      { id: 13, title: "THE SIN : BLISS", releaseDate: "August 21, 2026", category: "THE SIN (2026)", spotifyType: "album", spotifyId: "0kldmusIh6a03fXZZvTcQi", accent: "#D4AF7A", tracks: ["Bloody Paradise", "Checkmate"] },
+      { id: 14, title: "THE SIN : PARALLEL WORLD", releaseDate: "November 23, 2026", category: "THE SIN (2026)", spotifyType: "album", spotifyId: "2Gv2qKwrKxUZ025POfeOmT", accent: "#A61C34", tracks: ["I Want You", "ILY Season (Jay Credit)"] },
+      { id: 15, title: "Japanese Releases & OSTs", releaseDate: "2021 – 2026", category: "JP & OSTS", spotifyType: "album", spotifyId: "3SbFks7Ke2crP3O0RpfDEF", accent: "#D4AF7A", tracks: ["DIMENSION : Senkou", "Sadame", "YOI"] }
     ];
 
     const VIDEOS_DATA = [
-      { id: YT_I_WANT_YOU_ID, title: 'I Want You — Official MV', category: 'MUSIC VIDEOS', tag: '2026' },
-      { id: 'MT-4Bk1Lw8g', title: 'Bloody Paradise — Official MV', category: 'MUSIC VIDEOS', tag: '2026' },
-      { id: 'DvQjmxrvh60', title: 'Checkmate — Official MV', category: 'MUSIC VIDEOS', tag: '2026' },
-      { id: 'FcRd_MKea-o', title: 'No Way Back — Official MV', category: 'MUSIC VIDEOS', tag: '2026' },
-      { id: 'DhV8r_nz6As', title: 'Bad Desire — Official MV', category: 'MUSIC VIDEOS', tag: '2025' },
-      { id: 'rDolt3jJRsM', title: 'No Doubt — Official MV', category: 'MUSIC VIDEOS', tag: '2024' },
-      { id: 'oW-AKIKGxh0', title: 'Shh, the Secret Chef — Trailer', category: 'JAY SOLO & VARIETY', tag: 'VARIETY' },
-      { id: 'eb5YBhc6lyk', title: 'Jay Solo Live — Nov 17, 2026', category: 'LIVES & ACOUSTIC', tag: 'SOLO LIVE' },
-      { id: '8oHZYE_0Ndk', title: 'JAY — Always Cover', category: 'LIVES & ACOUSTIC', tag: 'COVER' },
-      { id: 'lGnPTdwefc0', title: 'Jay Iconic Moments', category: 'VIRAL & MOMENTS', tag: 'JAY' }
+      { id: "dE_Ro8Sac2M", title: "I Want You — Official MV", category: "MUSIC VIDEOS", tag: "2026" },
+      { id: "DvQjmxrvh60", title: "Checkmate — Official MV", category: "MUSIC VIDEOS", tag: "2026" },
+      { id: "MT-4Bk1Lw8g", title: "Bloody Paradise — Official MV", category: "MUSIC VIDEOS", tag: "2026" },
+      { id: "FcRd_MKea-o", title: "No Way Back (Feat. So!YoON!) — Official MV", category: "MUSIC VIDEOS", tag: "2026" },
+      { id: "DhV8r_nz6As", title: "Bad Desire — Official MV", category: "MUSIC VIDEOS", tag: "2025" },
+      { id: "rDolt3jJRsM", title: "No Doubt — Official MV", category: "MUSIC VIDEOS", tag: "2024" },
+      { id: "oW-AKIKGxh0", title: "Shh, the Secret Chef — Trailer", category: "JAY SOLO & VARIETY", tag: "SEP 2026" },
+      { id: "30vrxOH-_HA", title: "Shh, the Secret Chef EP.1", category: "JAY SOLO & VARIETY", tag: "CULINARY" },
+      { id: "eb5YBhc6lyk", title: "Jay Solo Live — Nov 17, 2026", category: "LIVES & ACOUSTIC", tag: "SOLO LIVE" },
+      { id: "8oHZYE_0Ndk", title: "JAY — Always (Bon Jovi Cover)", category: "LIVES & ACOUSTIC", tag: "COVER" },
+      { id: "lGnPTdwefc0", title: "Jay Iconic Moments Compilation", category: "VIRAL & MOMENTS", tag: "JAY" },
+      { id: "S8T4nTuvTr8", title: "ENHYPEN Legend Moments", category: "VIRAL & MOMENTS", tag: "OT7" }
     ];
 
     function renderHeroCarousel() {
@@ -745,14 +988,22 @@
       const list = category === 'ALL' ? ALBUMS_DATA : ALBUMS_DATA.filter(a => a.category === category);
       grid.innerHTML = list.map(album => `
         <article class="editorial-card p-5 flex flex-col justify-between group">
-          <div onclick="openMediaModal('spotify', '${album.spotifyType}/${album.spotifyId}', '${escapeQuotes(album.title)}')" class="relative h-36 rounded-2xl mb-4 p-4 cursor-pointer overflow-hidden border border-white/10 flex flex-col justify-between" style="background: radial-gradient(circle at 80% 25%, ${album.accent}44, #0E0E12 72%);">
-            <span class="px-2.5 py-1 rounded-full bg-black/60 border border-white/10 text-[9px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A] w-fit">${album.category}</span>
-            <div>
-              <div class="text-[11px] text-[#9A9AA5]">${album.releaseDate}</div>
-              <h3 class="font-cinzel text-base font-bold text-[#F8F8FA]">${album.title}</h3>
+          <div>
+            <div onclick="openMediaModal('spotify', '${album.spotifyType}/${album.spotifyId}', '${escapeQuotes(album.title)}')" class="relative h-40 rounded-2xl mb-4 p-4 cursor-pointer overflow-hidden border border-white/10 flex flex-col justify-between" style="background: radial-gradient(circle at 80% 25%, ${album.accent}44, #0E0E12 72%);">
+              <div class="vinyl-disc absolute -right-10 -bottom-10 w-32 h-32 rounded-full border-4 border-white/10 bg-[#08080A] flex items-center justify-center shadow-2xl">
+                <div class="w-10 h-10 rounded-full border-2 border-[#D4AF7A]/60 flex items-center justify-center" style="background:${album.accent};"><div class="w-2 h-2 rounded-full bg-[#0A0A0C]"></div></div>
+              </div>
+              <span class="relative z-10 px-2.5 py-1 rounded-full bg-black/60 border border-white/10 text-[9px] font-bold tracking-[0.18em] uppercase text-[#D4AF7A] w-fit">${album.category}</span>
+              <div class="relative z-10 pr-12">
+                <div class="text-[11px] text-[#9A9AA5]">${album.releaseDate}</div>
+                <h3 class="font-cinzel text-base font-bold text-[#F8F8FA]">${album.title}</h3>
+              </div>
+            </div>
+            <div class="space-y-1 mb-4">
+              ${album.tracks.map((t, i) => `<div class="py-1.5 px-2.5 rounded-lg bg-white/[0.02] text-xs text-[#9A9AA5]"><span class="font-mono text-[10px] text-[#D4AF7A] mr-2">0${i + 1}</span>${t}</div>`).join('')}
             </div>
           </div>
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
             <button onclick="openMediaModal('spotify', '${album.spotifyType}/${album.spotifyId}', '${escapeQuotes(album.title)}')" class="px-3.5 py-2 rounded-xl bg-[#1DB954]/20 border border-[#1DB954]/45 text-xs font-bold text-white">Embed ▶</button>
             <a href="https://open.spotify.com/${album.spotifyType}/${album.spotifyId}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#9A9AA5] hover:text-white">Spotify ↗</a>
           </div>
@@ -773,11 +1024,12 @@
         <article class="editorial-card overflow-hidden group">
           <div onclick="openMediaModal('youtube', '${v.id}', '${escapeQuotes(v.title)}')" class="relative aspect-video bg-[#0E0E12] cursor-pointer overflow-hidden">
             <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" loading="lazy" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-black/35 flex items-center justify-center"><span class="w-11 h-11 rounded-full bg-[#A61C34]/95 text-white flex items-center justify-center">▶</span></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/75 border border-white/15 text-[9px] font-bold tracking-[0.16em] uppercase text-[#D4AF7A]">${v.tag}</span>
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center"><span class="w-11 h-11 rounded-full bg-[#A61C34]/95 text-white flex items-center justify-center shadow-xl">▶</span></div>
           </div>
           <div class="p-4 flex items-center justify-between gap-2">
             <h3 class="text-xs font-semibold text-[#F8F8FA] truncate">${v.title}</h3>
-            <a href="https://youtu.be/${v.id}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#D4AF7A]">YT ↗</a>
+            <a href="https://youtu.be/${v.id}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#D4AF7A] shrink-0">YT ↗</a>
           </div>
         </article>
       `).join('');
@@ -821,8 +1073,8 @@
     }
 
     function filterGallery(era, btnEl) {
-      document.querySelectorAll('.gallery-filter-btn').forEach(b => b.className = 'gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase bg-white/5 border border-white/10 text-[#9A9AA5]');
-      btnEl.className = 'gallery-filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#A61C34] text-white';
+      document.querySelectorAll('.gallery-filter-btn').forEach(b => b.className = 'gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-white/5 border border-white/10 text-[#9A9AA5]');
+      btnEl.className = 'gallery-filter-btn active px-4 py-2 rounded-xl text-xs font-bold tracking-[0.14em] uppercase bg-[#A61C34] text-white';
       renderGallery(era);
     }
 
@@ -851,8 +1103,8 @@
       const isJay = tab === 'jay';
       document.getElementById('collab-panel-jay').classList.toggle('hidden', !isJay);
       document.getElementById('collab-panel-group').classList.toggle('hidden', isJay);
-      document.getElementById('collab-tab-btn-jay').className = isJay ? 'px-4 py-2.5 rounded-xl text-xs font-bold uppercase bg-[#A61C34] text-white' : 'px-4 py-2.5 rounded-xl text-xs font-semibold uppercase text-[#9A9AA5]';
-      document.getElementById('collab-tab-btn-group').className = !isJay ? 'px-4 py-2.5 rounded-xl text-xs font-bold uppercase bg-[#A61C34] text-white' : 'px-4 py-2.5 rounded-xl text-xs font-semibold uppercase text-[#9A9AA5]';
+      document.getElementById('collab-tab-btn-jay').className = isJay ? 'px-4 py-2.5 rounded-xl text-xs font-bold tracking-[0.14em] uppercase bg-[#A61C34] text-white transition-all' : 'px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase text-[#9A9AA5] hover:text-white transition-all';
+      document.getElementById('collab-tab-btn-group').className = !isJay ? 'px-4 py-2.5 rounded-xl text-xs font-bold tracking-[0.14em] uppercase bg-[#A61C34] text-white transition-all' : 'px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase text-[#9A9AA5] hover:text-white transition-all';
     }
 
     /* Instant-start BGM with unlock fallback */
@@ -894,11 +1146,7 @@
               ev.target.playVideo();
               setTimeout(() => {
                 try {
-                  if (ev.target.isMuted && ev.target.isMuted()) {
-                    bgmUnlockedAudio = false;
-                  } else {
-                    bgmUnlockedAudio = true;
-                  }
+                  bgmUnlockedAudio = !(ev.target.isMuted && ev.target.isMuted());
                 } catch (e) {}
               }, 350);
             },
@@ -991,6 +1239,24 @@
     function toggleAccordion(btn) { btn.closest('.accordion-item')?.classList.toggle('open'); }
     function escapeQuotes(str) { return String(str).replace(/'/g, "\\'"); }
 
+    function initTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4;
+          const rotateY = ((x - centerX) / centerX) * 4;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
     document.addEventListener('mousemove', (e) => {
       document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
       document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
@@ -1011,6 +1277,7 @@
       renderAlbums('ALL');
       renderVideos('ALL');
       renderGallery('ALL');
+      initTiltCards();
     });
   </script>
 </body>
